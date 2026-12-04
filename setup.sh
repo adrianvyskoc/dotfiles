@@ -32,6 +32,13 @@ mkdir -p "$HOME/.claude"
 link_file "$DOTFILES_DIR/ai/claude-global.md"     "$HOME/.claude/CLAUDE.md"
 link_file "$DOTFILES_DIR/ai/claude-settings.json" "$HOME/.claude/settings.json"
 
+# Skills every session on this machine gets, in any repo. The rest of ai/skills/
+# is copied per project with `aic <skill>`.
+mkdir -p "$HOME/.claude/skills"
+for skill in session-handoff; do
+  link_file "$DOTFILES_DIR/ai/skills/$skill" "$HOME/.claude/skills/$skill"
+done
+
 # Global git ignore: entries every repo must ignore. Appended, not linked, so
 # machine-specific entries already in the file survive. .review-shots/ holds
 # design-review screenshots (annotated-screenshots skill) and is never committed.

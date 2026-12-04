@@ -9,6 +9,8 @@ At the end of every finished piece of work, make the very last line of the respo
 
 The ✅ line always means I can walk away; when in doubt, use the ⛔ line.
 
+Any handoff (I say "handoff", "hand off", "wrap up session", or I'm about to `/clear`) goes through the `session-handoff` skill: a chat-only summary in its template. Never `claude-mem:handoff` or a `HANDOFF.md` file unless I name them.
+
 ---
 description: When more than one agent works the same repo, isolate each in its own git worktree — and remove the worktree automatically once the work is merged or done, so they don't pile up
 ---
