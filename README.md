@@ -10,6 +10,8 @@ Currently manages:
 
 ## Install on a new machine
 
+Full machine rebuild (Homebrew, Node, git auth, Claude Code, projects): see [`NEW_MACHINE.md`](NEW_MACHINE.md). The steps below cover only this repo.
+
 ```sh
 git clone <this-repo> ~/Documents/development/dotfiles
 cd ~/Documents/development/dotfiles
