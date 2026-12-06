@@ -39,6 +39,13 @@ for skill in session-handoff; do
   link_file "$DOTFILES_DIR/ai/skills/$skill" "$HOME/.claude/skills/$skill"
 done
 
+# Slash commands every session on this machine gets, in any repo. The rest of
+# ai/commands/ is copied per project with `aic <command>`.
+mkdir -p "$HOME/.claude/commands"
+for command in autopilot; do
+  link_file "$DOTFILES_DIR/ai/commands/$command.md" "$HOME/.claude/commands/$command.md"
+done
+
 # Global git ignore: entries every repo must ignore. Appended, not linked, so
 # machine-specific entries already in the file survive. .review-shots/ holds
 # design-review screenshots (annotated-screenshots skill) and is never committed.
