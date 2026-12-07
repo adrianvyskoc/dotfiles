@@ -105,7 +105,7 @@ cd ~/Documents/development/dotfiles
 ./setup.sh
 ```
 
-`setup.sh` links `~/.my_aliases`, `~/.my_aliases.machine`, `~/.ai`, `~/.claude/CLAUDE.md`, `~/.claude/settings.json`, adds `.review-shots/` to the global git ignore and adds the alias source line to `~/.zshrc`.
+`setup.sh` links `~/.my_aliases`, `~/.my_aliases.machine`, `~/.ai`, `~/.claude/CLAUDE.md`, `~/.claude/settings.json`, the global skills (`session-handoff`, `human-summary`, `i-have-adhd`) into `~/.claude/skills/`, adds `.review-shots/` to the global git ignore and adds the alias source line to `~/.zshrc`.
 
 ## 8. `~/.zshrc` (5 min)
 
