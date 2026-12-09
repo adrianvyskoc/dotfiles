@@ -88,6 +88,9 @@ reference files.
 - Eval numbers go into the ADR's Budgets (tokens, picked views, questions that changed), and the open question they
   answer is closed (!92 L8).
 - A rule your ADR adds that another open MR must follow is named in that MR too, so it does not break it later (!92 M5).
+  After each rebase, check every consumer on master again: a sibling merged since may read the value your rule limits
+  straight from the item (the chat app's single-item detail showed the year the service had hidden from `columns`).
+  If the fix has to live in `frontend/`, name the file and line in your report (!92 M5, raised to high in round 3).
 - After each fix round, rewrite the MR description: no line may still describe the old behaviour, an old eval count
   or "evals not run" (!92 L6).
 - Keep in step, in the same MR: `backend/CHANGELOG.md` (one line, the editor-visible effect), `backend/AGENTS.md`
@@ -128,6 +131,9 @@ reference files.
 - Every text the editor reads passes `TextChecks`, including new channels (chips, labels) and values the LLM wrote
   (!79 H2). Every fixed text every LLM reads goes into a `TEXTS` constant (!92 L1).
 - Numbers mean what their sentence says: a lower bound of rows is not a bound on items (!90 H2).
+- Sorting by a field whose values repeat can show an item twice across pages; add a tiebreaker or say so in the
+  tool's `sort` description or the ADR (!90 L7).
+- A new setting the evals depend on is printed in the eval report's header (`dev/evals/RunOptions.php`) (!90 L6).
 - Don't parse onair's joined free text (a translation may be missing and come back as its key; a free name may hold
   the separator). If you must, read onair's source for how it is built and test the bad cases (!99 H1, H2).
 - A switch that changes protection or cost (the model, a right) is a service setting per deployment, empty by
@@ -154,19 +160,25 @@ reference files.
 - One test per edge case the review would name: the `catch (Throwable)` branch (!75 L3), a `history` with only a
   stopped exchange (!73 L1), two calls in one turn (!90 L2), a `cursor` page (!88 M2), `\n` in onair text (!99 L4).
 - No duplicate tests: extend the old test (!81 L5); share fixtures instead of copying them (!74 L5).
+- A closed schema is held by a test that binds each column key to its type, and `ChatContractTest::refused()` covers
+  the empty edge values (`id: ""`, `description: ""`, `productionYear: 0`) (!97 L1).
 - A seam that answers exactly at the right moment hides timing bugs; say what the test cannot see (!75 H1).
 
 ### Rebase
 
-- Rebase onto master before you report; re-check ADR numbers and contract version after it.
+- Rebase onto master before you report; re-check ADR numbers and contract version after it. Master moves several
+  times a day: an approved MR still gets "rebase on `<sha>`, contract to 0.17.1" before merge (!90, !92 round 3).
+  After the rebase, update every number in the MR description that the rebase changed (CPU against the new
+  baseline, eval counts) (!90 M2).
 - Resolve conflicts by meaning, not side: keep both sides' new fields in the same order (constructor and `of()`),
   rename clashing constants (`SEARCH` → `SEARCH_KEY`), and check the order against master's guards (build `searches`
   after the blocked check) (!79 M5, !81 M1).
 
 ## Checks
 
-Run from `backend/` after every finished part: `composer85 check` (empty `temp/` first after a neon or constructor
-change). No `@phpstan-ignore`, no baseline: fix the cause. If `frontend/` changed (schema), run its checks too
+Run from `backend/` after every finished part **and after every fix round**: `composer85 check` (empty `temp/` first
+after a neon or constructor change). A one-line review fix that adds `trim()` without `use function trim;` still
+fails CI's Sniffer (!92 round 3). No `@phpstan-ignore`, no baseline: fix the cause. If `frontend/` changed (schema), run its checks too
 (`frontend/README.md`).
 
 ## Git
@@ -198,8 +210,10 @@ it. Write the review in Slovak; quote code and paths as they are.
 
 A second round is headed `**Rozhodnutie (kolo 2, head `<sha>`):**`. Close each old thread with one line naming the
 fix commit ("Opravené v `6737ca0`, zatváram." / "Z tvojej strany nič, vlákno zatváram."), and if the fix opens a new
-path, say so and continue the numbering (H3 after H2), never reuse a number. Approval is `Schválené` with the exact
-steps still needed at rebase (ADR number, contract version, files with stale references).
+path, say so and continue the numbering (H3 after H2), never reuse a number. A finding can be raised ("M5 (teraz
+high)") when master changed under it. Approval is `**Schválené** `<sha>`` with what got fixed, then
+`**Pred merge (N)**` (the rebase, ADR number, contract version, files with stale references) and `**Neblokuje**`
+(the L/I findings left open).
 
 ## Report back
 
