@@ -72,6 +72,8 @@ reference files.
   (!97 H1, H2).
 - A field that both parts must follow at once goes in one MR with both, and its ADR says why (root `AGENTS.md`
   rule 3); otherwise the chat app gets its own MR.
+- The service, the contract and the mock agree on every edge value: if the service takes `"model": null` as "no
+  choice", the contract types it nullable and the mock does not answer 400; add a test for `null` (!93 L6).
 
 ### ADRs and docs
 
@@ -81,6 +83,13 @@ reference files.
   "one MR, because …" (!79 M1, M4). A stale plan in an ADR misleads the next agent's deploy order.
 - An ADR cites only files that exist on a branch (!99 M1). Measurements in an ADR are re-run after a rebase that
   changes the measured code (!88 M1, !90 I1).
+- A decision's source in the ADR status is the person who made it (`operator, 2026-12-09`), never "review of !92"
+  (!92 L7). An accepted limit is written into the decision as a limit; then the reviewer closes the thread (!99 H2).
+- Eval numbers go into the ADR's Budgets (tokens, picked views, questions that changed), and the open question they
+  answer is closed (!92 L8).
+- A rule your ADR adds that another open MR must follow is named in that MR too, so it does not break it later (!92 M5).
+- After each fix round, rewrite the MR description: no line may still describe the old behaviour, an old eval count
+  or "evals not run" (!92 L6).
 - Keep in step, in the same MR: `backend/CHANGELOG.md` (one line, the editor-visible effect), `backend/AGENTS.md`
   (field lists, rules), `docs/plan.md`, `docs/feature-matrix.md`, class docblocks, `backend/docs/deploy.md`
   (new config keys, deploy order), mock README (!79 L3, L7, !88 L3, !90 L5).
@@ -96,6 +105,9 @@ reference files.
 - Run it on the driver the deployment uses (`config/config.php`, `deploy.md`), not only the cheap one (!73 M2).
 - A new behaviour gets 2–3 new questions **and** the runner (`dev/evals/Outcome.php`) reads the new field; a question
   that passes without the behaviour proves nothing (!79 H1, !90 M3). New questions wait for the operator's yes.
+- Cover the main story as the editor lives it, which is often a follow-up: an `earlier` exchange plus the next message
+  ("Neukazuj pri nich roky."), not only the first message (!92 M6). One expected call per call, not two merged into
+  one (!92 L9).
 - You cannot run evals yourself (they need a token and quota). Write the exact commands in your report as **Not done**
   and say the MR needs them before merge.
 
@@ -109,6 +121,10 @@ reference files.
   what the editor reads come from the same value (!79 H3).
 - One bad element must not silently drop the whole input; take the valid part and audit the invalid, or tell the LLM
   (!92 H1).
+- Read the LLM's input kindly where the meaning is clear: a string where a list is expected is a list of one; the
+  column heading the description shows beside a key ("Rok výroby" for `productionYear`, any case) is that key (!92 H4).
+- An empty optional field changes nothing. LLMs fill optional fields with `[]` or `""`; never let that reset state an
+  earlier call set (`hide: []` must not show hidden fields again) (!92 H3).
 - Every text the editor reads passes `TextChecks`, including new channels (chips, labels) and values the LLM wrote
   (!79 H2). Every fixed text every LLM reads goes into a `TEXTS` constant (!92 L1).
 - Numbers mean what their sentence says: a lower bound of rows is not a bound on items (!90 H2).
@@ -163,7 +179,7 @@ Do not run `git commit`, `git push`, `git checkout`, `git stash` or any `git wor
 When asked to review a backend MR or diff instead of writing code, review it as zernovic does and change nothing:
 
 ```markdown
-**Rozhodnutie:** `Request changes (high|medium)` | `Approve`
+**Rozhodnutie:** `Request changes (high|medium)` | `Schválené`
 <2 sentences: what is good, what blocks merge>
 
 **Nálezy**
@@ -179,6 +195,11 @@ When asked to review a backend MR or diff instead of writing code, review it as 
 H = breaks behaviour or protection, M = contract/ADR/evals/merge problem while code works, L = small fix, I = note.
 Each H/M then gets: the claim, `Oprava:` (one or two options), and a numbered chain of `path:line` facts that proves
 it. Write the review in Slovak; quote code and paths as they are.
+
+A second round is headed `**Rozhodnutie (kolo 2, head `<sha>`):**`. Close each old thread with one line naming the
+fix commit ("Opravené v `6737ca0`, zatváram." / "Z tvojej strany nič, vlákno zatváram."), and if the fix opens a new
+path, say so and continue the numbering (H3 after H2), never reuse a number. Approval is `Schválené` with the exact
+steps still needed at rebase (ADR number, contract version, files with stale references).
 
 ## Report back
 
