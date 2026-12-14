@@ -307,6 +307,17 @@ description: Every visible change ships annotated before/after screenshots in it
     4. Upload to the forge's own attachment storage (GitLab project uploads, GitHub PR attachments) — never a public image host; screenshots can contain production data or unreleased UI.
     5. In the description, one block per screen: `### <screen>`, a one-line legend `1 <what changed> · 2 …` (old → new), then **Pred** / **Po** (or **Before** / **After** in English repos).
 
+## Imported rules
+
+Loaded straight from `~/.ai/rules/`, so edits there apply without re-running `aic`.
+
+@~/.ai/rules/branch-discipline.md
+@~/.ai/rules/code-hygiene.md
+@~/.ai/rules/api-layer-discipline.md
+@~/.ai/rules/testing-discipline.md
+@~/.ai/rules/self-review-discipline.md
+@~/.ai/rules/pre-pr-checklist.md
+
 ## ADHD mode (always-on)
 
 ADHD MODE ACTIVE in every session. The ruleset imported below applies to every response; "stop adhd mode" or "normal mode" turns it off for the current session only. The rules shape the form of the answer, not its content — where they collide with the disciplines above, follow the discipline and keep the shape.
