@@ -1,8 +1,10 @@
 ---
-description: Every visible change ships annotated before/after screenshots in its PR/MR — numbered arrows on exactly what changed, a legend under each pair
+name: pr-screenshots
+description: Use when opening or updating a PR/MR that contains a visible change (UI, layout, copy, states, icons, interaction). Requires annotated before/after screenshots with numbered marks and a legend, made with the annotated-screenshots skill and uploaded to the forge.
+user_invocable: true
 ---
 
-## PR screenshots
+# PR screenshots
 
 - **A visible change gets before/after screenshots in the PR/MR description — always annotated.** Anything a reviewer can see in a browser counts: UI, layout, copy, states, icons, interaction (a GIF or a short series of shots is enough). Every pair carries a red outline + arrow + numbered badge on each changed element, on **both** images at the same spot, made with the `annotated-screenshots` skill. A pure non-visual change (refactor, types, tests) has no images.
   - **Why:** a raw before/after pair makes the reviewer play spot-the-difference; a small icon or a one-word copy change gets missed. Numbered marks turn the pair into a checklist.

@@ -6,7 +6,7 @@ description: Never commit or push without explicit approval; propose Conventiona
 
 - **Never run `git commit` on your own.** Always ask first. This applies even when the task obviously ends in a commit — finish the work, summarize what changed, and wait for a clear "yes" before committing.
   - **Why:** the user wants to review diffs and control commit boundaries themselves. An unprompted commit takes that decision away and is annoying to undo.
-  - **How to apply:** after finishing edits, report what changed and ask "Want me to commit this?" Draft a message if helpful, but do not run the command until explicitly approved.
+  - **How to apply:** after finishing edits, report what changed and name the commit message you would use. Do not run the command until the user says to — and once they do, run it without a further question (see the last rule).
 
 - **Never `git push` on your own.** Same rule as commits — ask every time.
   - **Why:** push is visible to others and harder to reverse than a local commit.
@@ -46,6 +46,6 @@ description: Never commit or push without explicit approval; propose Conventiona
   - **Why:** the diff shows *what* changed but never *why*, and `git blame` leads to the commit, not to the PR or ticket — those can disappear with a tracker or host migration. Bodies that restate the diff are still banned.
   - **How to apply:** the body answers "why" only — no list of changed files, no recap of the subject. If you feel the need to explain *what* the commit does in more than one line, the commit is doing too much — split it. Machine trailers (`Co-Authored-By:`, `Refs:`) are footers, not a body, and are fine. Per-project rules may forbid bodies entirely (`ebox-app` does) — they win.
 
-- **Show the drafted message before committing.** Once the user says yes, paste the message you're about to use and give them a chance to tweak it before it lands.
-  - **Why:** cheaper to edit a draft than to amend a commit.
-  - **How to apply:** "About to commit with: `<message>` — ok?" is enough.
+- **When the user tells you to commit or push, do it immediately — no confirmation round.** "commit", "commit and push", "push it" are the approval. Do not ask "ok?", do not paste the message and wait, do not re-ask about the branch.
+  - **Why:** the instruction already is the decision; a second question for the same action is pure friction. The user stated this explicitly on 2026-12-15.
+  - **How to apply:** write the Conventional Commits message yourself, run the command, then report the hash and the subject in one line. "commit" covers the commit only; "commit and push" covers both. The message can be amended afterwards if the user wants a different one.

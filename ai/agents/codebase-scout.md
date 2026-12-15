@@ -1,6 +1,6 @@
 ---
 name: codebase-scout
-description: Scans the codebase for what a new task should reuse — generic UI components, form/validation patterns, stores and composables, API clients, conventions — and what several parts of the task will need that does not exist yet. Use at the start of triage, in parallel with spec-analyst, before the orchestrator writes the plan. Read-only; returns a short structured list of paths and patterns, never prose.
+description: Scans the codebase for what a new task should reuse — generic UI components, form/validation patterns, stores and composables, API clients, conventions — and what several parts of the task will need that does not exist yet. Use at the start of a multi-part task, in parallel with spec-analyst, before the orchestrator writes the plan. Read-only; returns a short structured list of paths and patterns, never prose.
 tools: Read, Grep, Glob
 model: haiku
 ---
