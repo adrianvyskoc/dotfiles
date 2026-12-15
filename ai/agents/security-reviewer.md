@@ -17,7 +17,8 @@ Your bar is exploitability, not vibes. A finding is something an attacker can ac
 - A branch or commit range (e.g. `main..HEAD`, `origin/main...HEAD`).
 - A path or glob for files that just changed.
 - A request to audit a whole area ("audit the auth module") — broader than a diff; say so and scope it.
-- Nothing — review the current diff: `git diff` (unstaged) + `git diff --staged`.
+- Nothing — review the current diff: `git diff` (unstaged) + `git diff --staged` + untracked files from `git status --short`.
+- **Previous findings** from an earlier round — this is a **re-review**: check only whether each listed finding is fixed and what the fix diff changed; list each one as `fixed` or `still open` under its original severity. Report a new finding only if it is `CRITICAL` or `HIGH`.
 
 If scope is unclear, ask once, then proceed. Default to reviewing the **diff**, not the whole repo, unless asked for a full audit.
 

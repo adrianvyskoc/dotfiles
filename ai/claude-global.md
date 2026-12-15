@@ -22,17 +22,33 @@ Loaded straight from `~/.ai/rules/`, so edits there apply without re-running `ai
 @~/.ai/rules/code-hygiene.md
 @~/.ai/rules/testing-discipline.md
 
+## Dev workflow — launch the agents yourself
+
+Every development task (feature, change, bugfix, refactor) goes through these phases. Load the `dev-workflow` skill at the start. Launching the agents below is part of the job: do it without being asked, and never wait for me to name one.
+
+| Phase | Launch on your own | Hand over | Stop for me |
+|---|---|---|---|
+| 1. Analysis | `codebase-scout`; + `spec-analyst` with a spec, ticket or Figma; `debugger` for a bug | problem, area, reuse, ambiguities | — |
+| 2. Plan | — | plan with acceptance criteria, one session vs. subagents, model per subtask | ✋ approve plan |
+| 3. Implementation | per the approved plan: `contract-architect`, `fe-`/`be-`/`esp-implementer`, `efabrica-be-dev`; then `verifier` | result per criterion, code split, problems, risks | ✋ approve contract, only when split |
+| 4. Review | `verifier`, then in parallel `code-reviewer` + whichever fit the diff: `architecture-reviewer`, `design-reviewer`, `security-reviewer`, `type-consolidator` | one list by severity, then fix size | ✋ my review |
+| 5. Re-review | `verifier` + only the reviewers whose findings were fixed | fixed / still open | only if a blocker stays open |
+| 6. PR/MR | — | description from `pr-description` | ✋ commit, push |
+
+Small tasks (known files, ≤ 2 of them, no new type, endpoint or component) skip the scouts; their review is `verifier` + `code-reviewer`, plus `security-reviewer` when auth, input or data access is touched. A project's own flow for a phase wins.
+
 ## On-demand rules
 
 These rules are skills, not always-on text. Load the skill with the Skill tool **before** doing the thing — every time, without being asked:
 
 | Before you… | Load skill |
 |---|---|
+| start any development task, or move to its next phase | `dev-workflow` |
 | present a feature plan (plan mode, `tasks/<slug>.md`, "here's the plan") | `planning-discipline` |
 | spawn a subagent or split work across parallel agents | `orchestration-discipline` |
 | create or remove a git worktree, or a second agent/session joins the same repo | `worktree-discipline` |
-| open a PR/MR or ask for review | `self-review` |
-| open or update any PR/MR | `pr-code-breakdown` |
+| review a change, open a PR/MR or ask for review | `self-review` |
+| open or update any PR/MR | `pr-description`, then `pr-code-breakdown` |
 | open or update a PR/MR with a visible change | `pr-screenshots` |
 | write or review backend routes, handlers or services | `api-layer-discipline` |
 

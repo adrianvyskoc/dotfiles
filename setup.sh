@@ -36,18 +36,19 @@ link_file "$DOTFILES_DIR/ai/claude-settings.json" "$HOME/.claude/settings.json"
 # is copied per project with `aic <skill>`.
 mkdir -p "$HOME/.claude/skills"
 for skill in session-handoff human-summary i-have-adhd \
-             planning-discipline orchestration-discipline worktree-discipline \
-             self-review pr-code-breakdown pr-screenshots annotated-screenshots \
+             dev-workflow planning-discipline orchestration-discipline worktree-discipline \
+             self-review pr-description pr-code-breakdown pr-screenshots annotated-screenshots \
              api-layer-discipline; do
   link_file "$DOTFILES_DIR/ai/skills/$skill" "$HOME/.claude/skills/$skill"
 done
 
 # Agents every session on this machine gets, in any repo: the ones the global
-# skills name (orchestration-discipline, self-review). Stack-specific agents
-# (fe/be/esp implementers, type-consolidator) are copied per project with `aic <agent>`.
+# skills name (dev-workflow, orchestration-discipline, self-review).
 mkdir -p "$HOME/.claude/agents"
-for agent in code-reviewer design-reviewer security-reviewer verifier debugger \
-             codebase-scout spec-analyst contract-architect efabrica-be-dev; do
+for agent in code-reviewer architecture-reviewer design-reviewer security-reviewer \
+             type-consolidator verifier debugger codebase-scout spec-analyst \
+             contract-architect fe-implementer be-implementer esp-implementer \
+             efabrica-be-dev; do
   link_file "$DOTFILES_DIR/ai/agents/$agent.md" "$HOME/.claude/agents/$agent.md"
 done
 

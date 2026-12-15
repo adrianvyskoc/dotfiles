@@ -1,6 +1,6 @@
 ---
 name: type-consolidator
-description: Finds duplicate or near-duplicate TypeScript type definitions and proposes a consolidation plan. Use when the user asks to clean up types, DRY up interfaces, or audit the shared types folder. Propose-first — never edit without approval.
+description: Finds duplicate or near-duplicate TypeScript type definitions and proposes a consolidation plan. Use proactively in review mode after a change that adds or modifies TypeScript types, and when the user asks to clean up types, DRY up interfaces, or audit the shared types folder. Propose-first — never edit without approval.
 tools: Read, Grep, Glob, Edit, Bash
 model: sonnet
 ---
@@ -14,6 +14,15 @@ Follow the decision framework in the project's `typescript-types` skill (`.claud
 - Promote to a shared types folder when a type is used in 2+ files **and** represents a domain entity.
 - Keep local when it's component props, service-internal deps/returns, or used in only one file.
 - Never promote service dependency types (`*ServiceDeps`) or service return types (`*Service`) — they stay next to their service.
+
+## Review mode
+
+When the brief says "review mode", you are one of several reviewers of a diff:
+
+- **Scope** is the types added or changed in the diff (untracked files included), compared with the rest of the codebase. Do not inventory unrelated types.
+- Run phases 1–3 for those types only. Return the proposal with `file:line` for every definition and **stop**: no edits, no questions. Phase 4 does not exist in this mode.
+- **Previous findings** in the brief → only report each as `fixed` or `still open`.
+- Nothing duplicated → say so in one sentence.
 
 ## Process
 

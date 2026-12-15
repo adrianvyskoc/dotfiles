@@ -105,7 +105,7 @@ cd ~/Documents/development/dotfiles
 ./setup.sh
 ```
 
-`setup.sh` links `~/.my_aliases`, `~/.my_aliases.machine`, `~/.ai`, `~/.claude/CLAUDE.md`, `~/.claude/settings.json`, the global skills (`session-handoff`, `human-summary`, `i-have-adhd` and the on-demand rule skills `planning-discipline`, `orchestration-discipline`, `worktree-discipline`, `self-review`, `pr-code-breakdown`, `pr-screenshots`, `annotated-screenshots`, `api-layer-discipline`) into `~/.claude/skills/`, the global agents (`code-reviewer`, `design-reviewer`, `security-reviewer`, `verifier`, `debugger`, `codebase-scout`, `spec-analyst`, `contract-architect`, `efabrica-be-dev`) into `~/.claude/agents/`, adds `.review-shots/` to the global git ignore and adds the alias source line to `~/.zshrc`.
+`setup.sh` links `~/.my_aliases`, `~/.my_aliases.machine`, `~/.ai`, `~/.claude/CLAUDE.md`, `~/.claude/settings.json`, the global skills (`session-handoff`, `human-summary`, `i-have-adhd` and the on-demand rule skills `dev-workflow`, `planning-discipline`, `orchestration-discipline`, `worktree-discipline`, `self-review`, `pr-description`, `pr-code-breakdown`, `pr-screenshots`, `annotated-screenshots`, `api-layer-discipline`) into `~/.claude/skills/`, the global agents (`code-reviewer`, `architecture-reviewer`, `design-reviewer`, `security-reviewer`, `type-consolidator`, `verifier`, `debugger`, `codebase-scout`, `spec-analyst`, `contract-architect`, `fe-implementer`, `be-implementer`, `esp-implementer`, `efabrica-be-dev`) into `~/.claude/agents/`, adds `.review-shots/` to the global git ignore and adds the alias source line to `~/.zshrc`.
 
 ## 8. `~/.zshrc` (5 min)
 

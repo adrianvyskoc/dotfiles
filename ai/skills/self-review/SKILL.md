@@ -1,6 +1,6 @@
 ---
 name: self-review
-description: Produce a high-signal, adversarial code review of the current change plus a short reviewer guide — run on your own work before opening a PR, or whenever a review is asked for. Catches duplication, over-specific code, and decision logic that will sprawl, not just typos.
+description: Review the current change — run the gate, launch the reviewer agents that fit the diff in parallel, and merge everything into one list ordered by severity and fix size, plus a short reviewer guide. Run on your own work after implementation and before opening a PR, or whenever a review is asked for. Catches duplication, over-specific code, and decision logic that will sprawl, not just typos.
 user_invocable: true
 ---
 
@@ -8,8 +8,8 @@ user_invocable: true
 
 A recipe for reviewing a change **as a demanding senior reviewer would** — the kind
 of review that catches duplication, over-specific code, and decision logic that will
-sprawl, not just typos. It produces two things: a list of **findings** and a short
-**reviewer guide** the human can follow.
+sprawl, not just typos. It produces two things: one merged list of **findings** and a
+short **reviewer guide** the human can follow.
 
 Run it on your **own** full diff before every PR or review request, and any time
 someone asks for a review. It is read-only — it proposes, it does not edit or commit.
@@ -21,13 +21,32 @@ git fetch origin --quiet
 git diff origin/main...HEAD        # whole branch vs the base (use the PR base if not main)
 git diff                           # plus uncommitted work, if reviewing pre-commit
 git diff --stat origin/main...HEAD # scope at a glance
+git status --short                 # untracked files — no diff shows them
 ```
 
 Read the **full** changed files, not just the hunks — a hunk can look fine while the
 file around it tells a different story. For anything the change references (a type, a
 constant, a sibling module), open it too.
 
-## 2. Review against the lens
+## 2. Run the gate, then launch the reviewers
+
+1. **Gate first.** Launch `verifier`. Red → fix → run again (max two rounds). Reviewers start only on a green tree.
+2. **Pick reviewers from the diff.** Launch all that match in one message, in parallel:
+
+   | Reviewer | Launch when the diff… |
+   |---|---|
+   | `code-reviewer` | always |
+   | `architecture-reviewer` | adds a module, component, service, composable or store, or moves responsibility between files |
+   | `design-reviewer` | touches components, views, styles or tokens — pass the page URL if there is one |
+   | `security-reviewer` | touches auth, permissions, user input, uploads, queries, secrets, outbound requests or dependencies |
+   | `type-consolidator` | adds or changes TypeScript types — brief it as "review mode, changed files only" |
+
+3. **Brief each one** with the base and head, the untracked files, the acceptance criteria, "the gate is green, do not re-run it", and on a re-review its previous findings. Do not tell them what you think of the code.
+4. **Say who you launched and who you left out**, with the reason, in one line.
+
+While they run, do your own pass with the lens below. You know the conversation and they do not, so put your weight on intent, scope and the acceptance criteria.
+
+## 3. Review against the lens
 
 Go file by file, but judge against these — in roughly this priority. For each, ask
 "what's the strongest objection?", not "does it look ok?".
@@ -67,15 +86,16 @@ Go file by file, but judge against these — in roughly this priority. For each,
 12. **Tests.** The feature's most important behaviour is covered (testing-discipline);
     behaviour over implementation, no mocks where an integration test would be honest.
 
-## 3. Run the pre-PR gate
+## 4. The gate
 
-Before opening a PR the full gate must pass locally — CI should not be the first place
+This is what `verifier` runs; ask it for `build` too before a PR. CI should not be the first place
 a failure shows up. Adapt to the project's package manager (`npm`/`pnpm`/`bun`/`yarn`):
 
 ```bash
 pnpm typecheck    # no type errors
 pnpm lint         # no lint errors
-pnpm format       # no unformatted files
+pnpm format:check # no unformatted files
+pnpm test         # no failing tests
 pnpm build        # builds cleanly
 ```
 
@@ -83,24 +103,33 @@ Fix the underlying issue rather than suppressing it (no `// @ts-ignore`,
 `eslint-disable`, or skipped steps). If the project lacks one of these scripts, add it
 rather than skipping the step.
 
-## 4. Write the findings
+## 5. Merge into one list
 
-One finding per issue, ordered by severity. Make each **actionable** — the reader
+The user gets **one list**, never one report per agent.
+
+1. **Verify before you pass it on.** Open the cited line of every `BLOCKER` and `IMPORTANT`. Drop what is wrong, and list it under `Dismissed` with the reason.
+2. **Deduplicate.** The same issue from two reviewers is one finding with both sources and the higher severity.
+3. **Map to one scale.** Security `CRITICAL` and `HIGH` → `BLOCKER`, `MEDIUM` → `IMPORTANT`, `LOW` → `MINOR`. Type proposals are `IMPORTANT` when the copies can drift apart, otherwise `MINOR`.
+4. **Add the fix size:** **S** one place, minutes · **M** a few files · **L** redesign or a separate PR.
+5. **Group by severity, then sort S → M → L**, so the cheap wins come first in each group. Number the findings across the whole list so the user can answer "fix 1, 2, 5".
+6. **Propose what to fix now.** Default: every `BLOCKER`, and every `IMPORTANT` of size S or M. Then wait for the user.
+
+Make each finding **actionable** — the reader
 should know exactly what to change:
 
-- **Severity:** `blocker` (don't merge) · `should-fix` · `nit`.
+- **Severity:** `BLOCKER` (don't merge) · `IMPORTANT` (should fix) · `MINOR`.
 - **Location:** `path:line`.
 - **The problem** in one sentence, then **the concrete suggestion** (or a question if
   it's genuinely a judgement call — phrase it so they can answer in a sentence).
 
-> Example — `src/handlers/upload.ts:69` · should-fix — the `=== 'application/pdf'`
+> Example — `src/handlers/upload.ts:69` · IMPORTANT · S — the `=== 'application/pdf'`
 > check won't scale as formats are added; extract an `isReadable(file)` helper so a new
 > readable format is one place to change.
 
 Do **not** rubber-stamp. If you find nothing of substance, say so plainly and name the
 two or three things you specifically checked and why they're fine.
 
-## 5. Write the reviewer guide
+## 6. Write the reviewer guide
 
 A few lines so the human can review efficiently:
 
@@ -109,20 +138,32 @@ A few lines so the human can review efficiently:
 - **Focus areas:** the 2–3 files or decisions that carry the real risk.
 - **How to verify:** the gate command, and the one real-world check that proves it
   works (e.g. "do X in the UI, expect Y") — static review rarely proves behaviour.
-- **Frontend change?** Every change set that touches UI (components, views, styles,
-  tokens) gets one `design-reviewer` agent run before the PR, with the page URL from
-  the task/MR description — it attaches annotated screenshots (`.review-shots/`, never
-  committed) for findings visible on screen. No URL → still run it; it reviews the code
-  and notes that shots were skipped.
 - **Open questions / things to sign off on knowingly.**
 
 ## Output shape
 
 ```
+**Gate:** green · **Reviewers:** code, architecture, design (security skipped: no auth, input or data access)
+**Acceptance criteria:** 5/6 met — missing: <criterion>
+
 ## Findings
-- [blocker] path:line — problem → suggestion
-- [should-fix] path:line — problem → suggestion
-- [nit] path:line — problem → suggestion
+
+### BLOCKER
+| # | Size | Where | Problem → fix | Found by |
+|---|---|---|---|---|
+| 1 | S | `path:line` | problem → suggestion | code |
+
+### IMPORTANT
+| # | Size | Where | Problem → fix | Found by |
+|---|---|---|---|---|
+| 2 | S | `path:line` | problem → suggestion | architecture, own pass |
+| 3 | L | `path:line` | problem → suggestion | architecture |
+
+### MINOR
+…
+
+**Dismissed:** <finding — why it is wrong, or leave the line out>
+**Proposal:** fix 1, 2 now; 3 as a separate PR.
 
 ## Reviewer guide
 Read order: …

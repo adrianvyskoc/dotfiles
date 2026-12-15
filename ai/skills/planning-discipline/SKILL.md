@@ -1,18 +1,22 @@
 ---
 name: planning-discipline
-description: Use before presenting any feature plan — ExitPlanMode, a tasks/<slug>.md file, or a "here is the plan" reply. Gives the required plan structure — Goal first, File changes tree with line deltas, Totals, plus conditional sections (Open questions, Out of scope, Types, Execution order, Risks, Follow-ups).
+description: Use before presenting any feature plan — ExitPlanMode, a tasks/<slug>.md file, or a "here is the plan" reply. Gives the required plan structure — Goal first, Acceptance criteria, File changes tree with line deltas, Totals, Execution (one session or subagents, model per subtask), plus conditional sections (Open questions, Out of scope, Types, Execution order, Risks, Follow-ups).
 user_invocable: true
 ---
 
 # Planning discipline
 
-When producing a feature plan (e.g. via ExitPlanMode, `tasks/<slug>.md`, or any "here's the plan" response), follow the structure below. Three sections are **required** on every plan; the rest are **conditional** with a clear trigger. Use the section headings literally so plans look consistent across the repo.
+When producing a feature plan (e.g. via ExitPlanMode, `tasks/<slug>.md`, or any "here's the plan" response), follow the structure below. Five sections are **required** on every plan; the rest are **conditional** with a clear trigger. Use the section headings literally so plans look consistent across the repo.
 
 ### Required sections
 
 - **`## Goal` — lead with it.** The very first section is one short paragraph stating what the user gets when this plan is executed, in user-facing terms.
   - **Why:** without a goal anchored at the top, the rest of the plan reads as a pile of steps with no shared "done" condition.
   - **How to apply:** write the goal as an outcome, not a task list ("Users can filter the inbox by label" — not "add a filter dropdown to InboxView"). One paragraph max. Mention ancillary benefits here too if they're part of the value; don't repeat them in a separate "improvements" section.
+
+- **`## Acceptance criteria` — how we will know it is done.** A checklist of observable results, 3–7 items.
+  - **Why:** the same list drives the implementation report, the review and the PR description. Without it, "done" is an opinion.
+  - **How to apply:** each item can be checked by running, clicking or reading one thing ("Filtering by a label with no messages shows the empty state"), not by judging ("filter works well"). Cover the main path and the failure cases that matter. Mark which ones get a test. Criteria from the ticket go in as written; ones you added are marked `(proposed)`.
 
 - **`## File changes` — show the tree with deltas.** Tree of every file that is **new**, **modified**, or **deleted**, annotated with line counts: `+N / ~N / -N`. Mark each file with `[new]`, `[mod]`, or `[del]` so it's scannable.
   - **Why:** the tree is the single best signal of scope. It catches "this plan touches 14 files" before execution, not after.
@@ -31,6 +35,30 @@ When producing a feature plan (e.g. via ExitPlanMode, `tasks/<slug>.md`, or any 
 - **`## Totals` — one-glance scope number.** Summarize the whole plan: `+<added> / ~<modified> / -<deleted>` lines, and the count of files in each bucket.
   - **Why:** lets the user gut-check scope at a glance — "is this a 200-line change or a 2000-line one?"
   - **How to apply:** the file tree is the source of truth; Totals is a derived summary. If they disagree, fix the tree first, then re-sum. Mark as `(est)` pre-execution; update with actuals after.
+
+- **`## Execution` — recommend how to build it, and on which model.** One recommendation line, then one row per subtask.
+  - **Why:** the user decides on cost and speed at plan approval, not after five agents are already running.
+  - **How to apply:**
+    1. Pick one: **one session** (the default) · **one session + subagents** (passes all four split criteria in `orchestration-discipline`, or has bulk input to offload) · **several sessions** (independently shippable parts, or more than one context window can hold; say where to cut).
+    2. Give the reason in one line. When you recommend against a split, name the criterion that failed.
+    3. List the subtasks. Start from the agent's pinned model and change it only with a reason: opus where a mistake spreads or the spec leaves decisions open, sonnet where the brief is exact and mechanical, haiku for searching and running checks.
+    4. The approved table is binding: pass its `model` when launching each agent. If a subtask turns out harder than planned, say so before changing the model.
+
+    ```markdown
+    ## Execution
+    **Recommendation: one session + 2 implementers** — disjoint files, the contract fits in code
+
+    | Subtask | Who | Model | Why this model |
+    |---|---|---|---|
+    | API contract | contract-architect | opus | mistakes multiply |
+    | Filter UI | fe-implementer | sonnet | exact spec, mechanical |
+    | Filter endpoint | be-implementer | opus | permission logic |
+    | Routes, i18n, wiring | main session | — | shared files |
+    ```
+
+    For one session a single line is enough: `**Recommendation: one session on opus** — 4 files that all depend on each other`. If the current session runs on a different model, add "switch with `/model`".
+
+- **A small task gets a small plan.** When `dev-workflow` sizes the task as Small, Goal, Acceptance criteria and Execution may be one line each, and the file tree replaces Totals.
 
 ### Conditional sections
 
@@ -62,4 +90,4 @@ Include these only when their trigger fires. If you skip one, you don't need to 
 
 ### Suggested order
 
-`Goal` → `Open questions` → `Out of scope` → `File changes` → `Types` → `Execution order` → `Totals` → `Risks & gotchas` → `Follow-ups`. Open questions and out-of-scope go near the top so the user can redirect before reading the detailed plan; totals come after the tree so the number is grounded in the file list it summarizes.
+`Goal` → `Open questions` → `Acceptance criteria` → `Out of scope` → `File changes` → `Types` → `Totals` → `Execution` → `Execution order` → `Risks & gotchas` → `Follow-ups`. Open questions and out-of-scope go near the top so the user can redirect before reading the detailed plan; totals come after the tree so the number is grounded in the file list it summarizes.

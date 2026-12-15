@@ -63,16 +63,19 @@ Subagents do **not** save tokens — a fresh agent re-reads everything the main 
   - **Why:** a subagent that reports success without running the gate is the norm, not the exception. Catching a broken atom before the integrator starts is cheap; after, it is a cascade.
   - **How to apply:** gate → fix → gate, at most **two** rounds per phase. If the second round still fails, stop and surface it to the user instead of spawning a third fixer. Reviewers run only after the gate is green — deterministic checks first, LLM review after.
 
-- **Pin the model per role; override only with a stated reason.** The default lives in each agent's frontmatter. The main agent may pass `model` to override, but must say why in one line ("spec is fully mechanical, downgrading to sonnet").
+- **Pin the model per role; override only with a stated reason.** The default lives in each agent's frontmatter. The plan's `## Execution` table proposes the model per subtask, and once approved it is what you pass. Outside an approved plan the main agent may pass `model` to override, but must say why in one line ("spec is fully mechanical, downgrading to sonnet").
   - **Why:** an orchestrator left to choose systematically underestimates difficulty and picks the cheap model. A wrong cheap model means a redo, which costs more than the right model once.
   - **How to apply:** strong model where mistakes compound; cheap model where the spec is exact and the task is mechanical.
 
     | Role | Default |
     |---|---|
     | orchestrator, planner, contract design, plan critique | fable / opus |
-    | implementer, integrator, code review, design review | opus (sonnet when the brief is fully mechanical) |
-    | debugger, test writer, security review, spec analysis (spec-analyst) | sonnet |
+    | implementer, integrator, code review, architecture review, design review | opus (sonnet when the brief is fully mechanical) |
+    | debugger, test writer, security review, spec analysis (spec-analyst), type consolidation | sonnet |
     | explore, codebase-scout, verifier, docs research, PR description | haiku |
+
+- **Launch the phase's agents without being asked.** `dev-workflow` names the agents per phase; the analysis and review agents there already pass the threshold as (b) and (c), so do not re-argue it each time.
+  - **Why:** agents that wait for the user to name them do not get used.
 
 - **Review findings go back through the main agent.** A reviewer reports; it does not fix. The main agent decides which findings to act on and briefs a fixer (or a fork of the implementer) with the exact finding list.
   - **Why:** letting reviewers edit collapses the adversarial split that made the review worth spawning. Letting fixers loop unsupervised produces churn.
