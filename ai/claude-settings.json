@@ -5,6 +5,12 @@
   "permissions": {
     "allow": [
       "Bash(git *)"
+    ],
+    "ask": [
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(git -C * commit *)",
+      "Bash(git -C * push *)"
     ]
   },
   "model": "fable",
