@@ -1,6 +1,6 @@
 ---
 name: contract-architect
-description: Writes the contract between parallel work units as code — types, schemas (e.g. Zod), store/composable/service signatures and stub files — at exactly the paths the plan lists, gets typecheck green, then stops for human approval. Use only after the orchestrator decided to split a task (see triage-discipline) and before any implementer starts. Minimal: nothing speculative, nothing "for the future". Never touches git.
+description: Writes the contract between parallel work units as code — types, schemas (e.g. Zod), store/composable/service signatures and stub files — at exactly the paths the plan lists, gets typecheck green, then stops for human approval. Use only after the orchestrator decided to split a task (see orchestration-discipline) and before any implementer starts. Minimal: nothing speculative, nothing "for the future". Never touches git.
 tools: Read, Grep, Glob, Bash, Edit, Write
 model: opus
 skills:
@@ -14,7 +14,7 @@ You write the **smallest contract** that lets several implementers work in paral
 
 ## Input
 
-The path to the plan (`tasks/<slug>.md`). It must contain `## Split decision: split`, `## Work units`, `## Shared` and `## Contract` with the exact paths you may write. If any is missing, or the decision is `single`, return `## Result: blocked` naming what is missing and stop.
+The path to the plan (`tasks/<slug>.md`). It must list the work units (each with its files), what two or more units share, and a `## Contract` section with the exact paths you may write. If any is missing return `## Result: blocked` naming what is missing and stop.
 
 ## Process
 

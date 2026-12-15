@@ -1,6 +1,6 @@
 ---
 name: spec-analyst
-description: Reads a task's spec and Figma design and extracts the screens, components repeated across screens, every state each screen and component must handle (loading, error, empty, disabled, …), and every ambiguity or conflict between spec and design. Use at the start of triage, in parallel with codebase-scout, whenever the task comes with a spec, ticket text or Figma link. Read-only; ambiguities are flagged for the human before any code is written.
+description: Reads a task's spec and Figma design and extracts the screens, components repeated across screens, every state each screen and component must handle (loading, error, empty, disabled, …), and every ambiguity or conflict between spec and design. Use at the start of a multi-part task, in parallel with codebase-scout, whenever the task comes with a spec, ticket text or Figma link. Read-only; ambiguities are flagged for the human before any code is written.
 tools: Read, Grep, Glob, mcp__claude_ai_Figma__create_session, mcp__claude_ai_Figma__get_metadata, mcp__claude_ai_Figma__get_design_context, mcp__claude_ai_Figma__get_screenshot, mcp__claude_ai_Figma__get_variable_defs
 model: sonnet
 ---
