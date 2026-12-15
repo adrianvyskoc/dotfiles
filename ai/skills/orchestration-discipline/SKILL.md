@@ -70,9 +70,8 @@ Subagents do **not** save tokens — a fresh agent re-reads everything the main 
     | Role | Default |
     |---|---|
     | orchestrator, planner, contract design, plan critique | fable / opus |
-    | implementer, integrator, debugger | opus (sonnet when the brief is fully mechanical) |
-    | test writer, code review, security review | sonnet |
-    | spec analysis (spec-analyst) | sonnet |
+    | implementer, integrator, code review, design review | opus (sonnet when the brief is fully mechanical) |
+    | debugger, test writer, security review, spec analysis (spec-analyst) | sonnet |
     | explore, codebase-scout, verifier, docs research, PR description | haiku |
 
 - **Review findings go back through the main agent.** A reviewer reports; it does not fix. The main agent decides which findings to act on and briefs a fixer (or a fork of the implementer) with the exact finding list.

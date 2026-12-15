@@ -41,6 +41,15 @@ for skill in session-handoff human-summary i-have-adhd \
   link_file "$DOTFILES_DIR/ai/skills/$skill" "$HOME/.claude/skills/$skill"
 done
 
+# Agents every session on this machine gets, in any repo: the ones the global
+# skills name (orchestration-discipline, self-review). Stack-specific agents
+# (fe/be/esp implementers, type-consolidator) are copied per project with `aic <agent>`.
+mkdir -p "$HOME/.claude/agents"
+for agent in code-reviewer design-reviewer security-reviewer verifier debugger \
+             codebase-scout spec-analyst contract-architect efabrica-be-dev; do
+  link_file "$DOTFILES_DIR/ai/agents/$agent.md" "$HOME/.claude/agents/$agent.md"
+done
+
 # Slash commands every session on this machine gets, in any repo. The rest of
 # ai/commands/ is copied per project with `aic <command>`.
 mkdir -p "$HOME/.claude/commands"
