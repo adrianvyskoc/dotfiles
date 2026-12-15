@@ -1,8 +1,10 @@
 ---
-description: Every feature plan must lead with the goal, show a file tree with line deltas, call out type/scope changes, list risks and follow-ups, and surface open questions before execution
+name: planning-discipline
+description: Use before presenting any feature plan — ExitPlanMode, a tasks/<slug>.md file, or a "here is the plan" reply. Gives the required plan structure — Goal first, File changes tree with line deltas, Totals, plus conditional sections (Open questions, Out of scope, Types, Execution order, Risks, Follow-ups).
+user_invocable: true
 ---
 
-## Planning discipline
+# Planning discipline
 
 When producing a feature plan (e.g. via ExitPlanMode, `tasks/<slug>.md`, or any "here's the plan" response), follow the structure below. Three sections are **required** on every plan; the rest are **conditional** with a clear trigger. Use the section headings literally so plans look consistent across the repo.
 

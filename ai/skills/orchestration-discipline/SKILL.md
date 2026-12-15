@@ -1,8 +1,10 @@
 ---
-description: Delegate to subagents only past a clear threshold, brief them with a fixed template, pin the model per role, verify every phase, and never let parallel agents touch shared files or git
+name: orchestration-discipline
+description: Use before spawning any subagent or splitting work across parallel agents. Covers when delegation is worth it (four split criteria, bulk input, adversarial review), contracts before parallel work, the brief template, the report format, the verify gate, model per role, and the ban on subagents touching shared files or git.
+user_invocable: true
 ---
 
-## Orchestration discipline
+# Orchestration discipline
 
 Subagents do **not** save tokens — a fresh agent re-reads everything the main agent already knows, and its context is not in the prompt cache. What they buy is a clean main context on long tasks and parallel wall-clock time. Delegate for those two reasons only.
 

@@ -1,8 +1,10 @@
 ---
-description: When more than one agent works the same repo, isolate each in its own git worktree — and remove the worktree automatically once the work is merged or done, so they don't pile up
+name: worktree-discipline
+description: Use when a second agent or session will work in the same repo, or when creating, listing or removing a git worktree. Covers when a worktree is needed, the sibling path convention, automatic cleanup once the work is done, and the dirty/unpushed safety check before removal.
+user_invocable: true
 ---
 
-## Worktree discipline
+# Worktree discipline
 
 - **Reach for a git worktree when more than one agent (or session) is working the same repo and must not share working-tree state.** A worktree gives each agent its own checked-out directory backed by the same `.git`, so two tasks can sit on different branches without stepping on each other's files, stashes, or in-progress edits.
   - **Why:** running two agents in one working tree means one agent's checkout, edit, or branch switch silently changes the ground under the other. Isolating each in a worktree is the difference between two clean parallel diffs and one corrupted mess that has to be untangled by hand.

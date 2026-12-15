@@ -1,8 +1,10 @@
 ---
-description: Thin routes, services own data access and business logic, factory DI, explicit types at boundaries
+name: api-layer-discipline
+description: Use when writing or reviewing backend API code — routes, handlers, services, data access. Thin routes, feature services that own DB/cache/external access, factory-based dependency injection, explicit types at service boundaries, side effects visible in method names.
+user_invocable: true
 ---
 
-## API layer discipline
+# API layer discipline
 
 ### Routes (thin only)
 

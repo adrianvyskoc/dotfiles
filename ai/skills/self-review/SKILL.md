@@ -11,8 +11,8 @@ of review that catches duplication, over-specific code, and decision logic that 
 sprawl, not just typos. It produces two things: a list of **findings** and a short
 **reviewer guide** the human can follow.
 
-Use it on your **own** diff before opening a PR, and any time someone asks for a
-review. It is read-only — it proposes, it does not edit or commit.
+Run it on your **own** full diff before every PR or review request, and any time
+someone asks for a review. It is read-only — it proposes, it does not edit or commit.
 
 ## 1. Get the change
 
@@ -64,13 +64,26 @@ Go file by file, but judge against these — in roughly this priority. For each,
 10. **No dead weight.** No commented-out code, context-free TODOs, or unused exports.
 11. **Scope.** The diff matches the request — no silent scope creep, no bundled
     refactor that should be its own change. A big tree is itself a finding.
-12. **Tests.** Not added proactively. If present: behaviour over implementation, no
-    mocks where an integration test would be honest.
+12. **Tests.** The feature's most important behaviour is covered (testing-discipline);
+    behaviour over implementation, no mocks where an integration test would be honest.
 
-Verify the gate where relevant, adapting to the project's package manager
-(`npm`/`pnpm`/`bun`/`yarn`): `typecheck && lint && build`.
+## 3. Run the pre-PR gate
 
-## 3. Write the findings
+Before opening a PR the full gate must pass locally — CI should not be the first place
+a failure shows up. Adapt to the project's package manager (`npm`/`pnpm`/`bun`/`yarn`):
+
+```bash
+pnpm typecheck    # no type errors
+pnpm lint         # no lint errors
+pnpm format       # no unformatted files
+pnpm build        # builds cleanly
+```
+
+Fix the underlying issue rather than suppressing it (no `// @ts-ignore`,
+`eslint-disable`, or skipped steps). If the project lacks one of these scripts, add it
+rather than skipping the step.
+
+## 4. Write the findings
 
 One finding per issue, ordered by severity. Make each **actionable** — the reader
 should know exactly what to change:
@@ -87,7 +100,7 @@ should know exactly what to change:
 Do **not** rubber-stamp. If you find nothing of substance, say so plainly and name the
 two or three things you specifically checked and why they're fine.
 
-## 4. Write the reviewer guide
+## 5. Write the reviewer guide
 
 A few lines so the human can review efficiently:
 
@@ -96,9 +109,11 @@ A few lines so the human can review efficiently:
 - **Focus areas:** the 2–3 files or decisions that carry the real risk.
 - **How to verify:** the gate command, and the one real-world check that proves it
   works (e.g. "do X in the UI, expect Y") — static review rarely proves behaviour.
-- **Frontend change?** Hand the visual side to the `design-reviewer` agent with the
-  page URL from the task/MR description — it attaches annotated screenshots
-  (`.review-shots/`, never committed) for findings visible on screen.
+- **Frontend change?** Every change set that touches UI (components, views, styles,
+  tokens) gets one `design-reviewer` agent run before the PR, with the page URL from
+  the task/MR description — it attaches annotated screenshots (`.review-shots/`, never
+  committed) for findings visible on screen. No URL → still run it; it reviews the code
+  and notes that shots were skipped.
 - **Open questions / things to sign off on knowingly.**
 
 ## Output shape
