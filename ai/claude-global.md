@@ -32,6 +32,7 @@ These rules are skills, not always-on text. Load the skill with the Skill tool *
 | spawn a subagent or split work across parallel agents | `orchestration-discipline` |
 | create or remove a git worktree, or a second agent/session joins the same repo | `worktree-discipline` |
 | open a PR/MR or ask for review | `self-review` |
+| open or update any PR/MR | `pr-code-breakdown` |
 | open or update a PR/MR with a visible change | `pr-screenshots` |
 | write or review backend routes, handlers or services | `api-layer-discipline` |
 

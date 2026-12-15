@@ -37,7 +37,8 @@ link_file "$DOTFILES_DIR/ai/claude-settings.json" "$HOME/.claude/settings.json"
 mkdir -p "$HOME/.claude/skills"
 for skill in session-handoff human-summary i-have-adhd \
              planning-discipline orchestration-discipline worktree-discipline \
-             self-review pr-screenshots annotated-screenshots api-layer-discipline; do
+             self-review pr-code-breakdown pr-screenshots annotated-screenshots \
+             api-layer-discipline; do
   link_file "$DOTFILES_DIR/ai/skills/$skill" "$HOME/.claude/skills/$skill"
 done
 
