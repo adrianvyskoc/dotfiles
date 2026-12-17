@@ -138,6 +138,20 @@ Test cases are the part worth effort:
 
 Anything that needs a value I genuinely cannot derive — Env, URL, User — goes into a short explicit list of questions **above** the block. Do not leave it as a silent empty field for me to discover later.
 
+### Acceptance criteria come from the spec and go into the MR
+
+Derive the acceptance criteria from the spec: the partner spec (see the team rule on specification documents) or the Jira ticket with its comments. When there is no spec, we define the criteria ourselves and agree on them before implementing. List **all** of them in the MR description, each with its spec citation.
+
+- **Why:** reviewers need to see what the change was checked against and where each requirement comes from, so invented criteria cannot pass for specified ones.
+- **How to apply:** add a `## Akceptačné kritériá` section to the MR description, in Slovak, even though the team template has no such section. One checkbox per criterion, with the source and how it was verified:
+
+  ```markdown
+  - [x] <kritérium>. Zdroj: <dokument, verzia, kapitola/strana alebo Jira komentár>: „<citovaná veta>“. Overené: <test / príkaz / obrazovka>
+  - [ ] <kritérium>. Zdroj: vlastné kritérium. Neoverené: <prečo>
+  ```
+
+  Quote the source sentence in its original language. The "do not restate the ticket" limit applies to test cases only, not to this section.
+
 ### Every MR: assign me and squash on merge
 
 Every MR in this repo has me as the assignee (GitLab username `vyskoc`) and the "Squash commits when merge request is accepted." checkbox checked. No exceptions, and do not ask.
