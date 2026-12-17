@@ -37,6 +37,8 @@ Every development task (feature, change, bugfix, refactor) goes through these ph
 
 Small tasks (known files, ≤ 2 of them, no new type, endpoint or component) skip the scouts; their review is `verifier` + `code-reviewer`, plus `security-reviewer` when auth, input or data access is touched. A project's own flow for a phase wins.
 
+Every review result you show me — whatever started the review — uses the `Output shape` of the `self-review` skill: one table per severity with `#`, `Size`, `Problem → fix`, `Found by`. After retesting the fixes, show its `After a re-review` shape with the acceptance-criteria table. Load the skill before writing either.
+
 ## On-demand rules
 
 These rules are skills, not always-on text. Load the skill with the Skill tool **before** doing the thing — every time, without being asked:

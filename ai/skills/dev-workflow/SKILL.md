@@ -57,6 +57,7 @@ The breakdown script compares commits, so before the first commit use `git diff 
 ### 5. Re-review
 
 - Fix what the user approved → `verifier` → re-run **only the reviewers whose findings were fixed**, each with its previous findings.
+- Hand over in the `After a re-review` shape of `self-review`: summary, acceptance-criteria table, `Where to look`.
 - Only a `BLOCKER` starts another round; at most two fix rounds. What is still open after that goes to the user.
 
 ### 6. PR/MR

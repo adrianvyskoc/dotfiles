@@ -114,17 +114,8 @@ The user gets **one list**, never one report per agent.
 5. **Group by severity, then sort S → M → L**, so the cheap wins come first in each group. Number the findings across the whole list so the user can answer "fix 1, 2, 5".
 6. **Propose what to fix now.** Default: every `BLOCKER`, and every `IMPORTANT` of size S or M. Then wait for the user.
 
-Make each finding **actionable** — the reader
-should know exactly what to change:
-
-- **Severity:** `BLOCKER` (don't merge) · `IMPORTANT` (should fix) · `MINOR`.
-- **Location:** `path:line`.
-- **The problem** in one sentence, then **the concrete suggestion** (or a question if
-  it's genuinely a judgement call — phrase it so they can answer in a sentence).
-
-> Example — `src/handlers/upload.ts:69` · IMPORTANT · S — the `=== 'application/pdf'`
-> check won't scale as formats are added; extract an `isReadable(file)` helper so a new
-> readable format is one place to change.
+Make each finding **actionable** — the reader should know exactly what to change.
+The severity, the table layout and the cell wording are fixed in `Output shape`.
 
 Do **not** rubber-stamp. If you find nothing of substance, say so plainly and name the
 two or three things you specifically checked and why they're fine.
@@ -142,28 +133,30 @@ A few lines so the human can review efficiently:
 
 ## Output shape
 
-```
+**This format is mandatory** for every review result shown to the user: first review,
+re-review, or a single reviewer's report. Never paste an agent's own bullet report.
+
+```markdown
 **Gate:** green · **Reviewers:** code, architecture, design (security skipped: no auth, input or data access)
 **Acceptance criteria:** 5/6 met — missing: <criterion>
 
-## Findings
+Size: **S** = minutes, **M** = a few files.
 
-### BLOCKER
-| # | Size | Where | Problem → fix | Found by |
-|---|---|---|---|---|
-| 1 | S | `path:line` | problem → suggestion | code |
+### Important
 
-### IMPORTANT
-| # | Size | Where | Problem → fix | Found by |
-|---|---|---|---|---|
-| 2 | S | `path:line` | problem → suggestion | architecture, own pass |
-| 3 | L | `path:line` | problem → suggestion | architecture |
+| # | Size | Problem → fix | Found by |
+|---|---|---|---|
+| 1 | S | `TripCard.svelte:64`: the red badge uses the error colour, unlike the notifications count → use the notifications colours | design |
+| 2 | M | `WhichDaySheet.svelte:52`: hand-built choice rows → use the generic `ActionRow`. This changes the look you approved | architecture |
 
-### MINOR
-…
+### Minor (all S)
+
+| # | Problem → fix | Found by |
+|---|---|---|
+| 3 | `sleepBases` exists, but a dozen places write the same filter by hand → use it everywhere | architecture |
 
 **Dismissed:** <finding — why it is wrong, or leave the line out>
-**Proposal:** fix 1, 2 now; 3 as a separate PR.
+**Proposal:** fix 1, 2 now; 3 later.
 
 ## Reviewer guide
 Read order: …
@@ -171,6 +164,35 @@ Focus: …
 Verify: …
 Open questions: …
 ```
+
+- **Sections:** `Blocker` (don't merge), `Important` (should fix), `Minor`, in that order. Leave out an empty one.
+- **Columns:** exactly `#`, `Size`, `Problem → fix`, `Found by`. No `Where` column and no per-finding bullets.
+- **All findings in a section share one size:** put it in the heading (`Minor (all S)`) and drop the `Size` column.
+- **Size legend:** add `**L** = redesign or a separate PR` only when a finding is `L`.
+- **Problem cell:** starts with `File.ext:line` (file name only; add the folder when two files share the name), then one plain sentence about the problem, `→`, the fix. A finding with no single line starts with the sentence.
+- **Judgement call:** put a question after `→` that can be answered in one sentence.
+- **Changes something the user approved:** say so at the end of the cell.
+- **Found by:** short names — `code`, `architecture`, `design`, `security`, `types`, `own pass`.
+
+### After a re-review
+
+Once the fixes are retested, hand over in this order:
+
+```markdown
+<One short paragraph: what was fixed, which tests and builds pass, and what is not committed, pushed or released.>
+
+| Acceptance criterion | Result |
+|---|---|
+| Below 50 % brightens; 50 % or more dims | ✅ tested |
+| A second press within 4 s reverses | ✅ tested |
+
+### Where to look
+<the files or screens the user should check, one per line>
+```
+
+- **One row per acceptance criterion**, all of them, in plain words with concrete values.
+- **Result:** `✅ tested` only when a test or a real run covered it after the last fix. Otherwise `❌ failed` or `⚠️ not tested`, with a few words why.
+- **Findings still open or new:** add them under the criteria table in the severity tables above. None → no findings tables.
 
 ## Principles this enforces
 
