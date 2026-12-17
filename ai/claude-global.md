@@ -29,7 +29,7 @@ Every development task (feature, change, bugfix, refactor) goes through these ph
 | Phase | Launch on your own | Hand over | Stop for me |
 |---|---|---|---|
 | 1. Analysis | `codebase-scout`; + `spec-analyst` with a spec, ticket or Figma; `debugger` for a bug | problem, area, reuse, ambiguities | — |
-| 2. Plan | — | plan with acceptance criteria, one session vs. subagents, model per subtask | ✋ approve plan |
+| 2. Plan | `e2e-planner` for a new or changed user flow | plan with acceptance criteria, one session vs. subagents, model per subtask | ✋ approve plan |
 | 3. Implementation | per the approved plan: `contract-architect`, `fe-`/`be-`/`esp-implementer`, `efabrica-be-dev`; then `verifier` | result per criterion, code split, problems, risks | ✋ approve contract, only when split |
 | 4. Review | `verifier`, then in parallel `code-reviewer` + whichever fit the diff: `architecture-reviewer`, `design-reviewer`, `security-reviewer`, `type-consolidator` | one list by severity, then fix size | ✋ my review |
 | 5. Re-review | `verifier` + only the reviewers whose findings were fixed | fixed / still open | only if a blocker stays open |
@@ -51,6 +51,7 @@ These rules are skills, not always-on text. Load the skill with the Skill tool *
 | create or remove a git worktree, or a second agent/session joins the same repo | `worktree-discipline` |
 | review a change, open a PR/MR or ask for review | `self-review` |
 | open or update any PR/MR | `pr-description`, then `pr-code-breakdown` |
+| plan e2e coverage, or list what a user can do in a feature | `e2e-planning` |
 | open or update a PR/MR with a visible change | `pr-screenshots` |
 | write or review backend routes, handlers or services | `api-layer-discipline` |
 

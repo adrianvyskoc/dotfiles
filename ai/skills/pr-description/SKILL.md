@@ -33,6 +33,14 @@ user_invocable: true
 2. <exact command, route or click>
 3. <expected result>
 
+## E2E plan
+<only when `docs/e2e/<feature>.md` exists for this change — otherwise leave the section out>
+<details><summary><N> paths: <N> core · <N> important · <N> edge</summary>
+
+<the whole document>
+
+</details>
+
 ## Manual steps after merge
 - [ ] <migration, env var, feature flag, cache, dependent deploy, backfill — or "None">
 ```
@@ -50,4 +58,5 @@ user_invocable: true
 
 - **Short beats complete.** If the description takes longer to read than the diff, cut it. A small change may have one-line sections.
 - **No process talk.** Do not list which agents reviewed it or how many rounds it took.
+- **The E2E plan travels in the description only.** Never `git add` the file under `docs/e2e/`. Over the forge limit (GitHub: 65 536 characters) → keep `Feature`, `Paths` and `Questions` in the description and post the rest as a comment. A project template without this section still gets it.
 - **On an update, rewrite the affected sections**, not append to them. Refresh `Code breakdown` and `Acceptance criteria` after new commits.

@@ -28,6 +28,7 @@ Say the size and the reason in one line. When unsure, it is Normal. A pure quest
 ### 2. Plan
 
 - **Load** `planning-discipline`. The plan needs `Acceptance criteria` and `Execution` — the second one recommends one session or subagents, with a model per subtask.
+- **A new or changed user flow → load `e2e-planning`** and hand its document over with the plan. It plans only; e2e test code is written when the user asks for it. Small tasks skip it.
 - **STOP:** wait for the user's approval. Put the branch question in the same message, so there is one stop, not two.
 
 ### 3. Implementation

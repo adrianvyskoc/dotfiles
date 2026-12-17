@@ -38,7 +38,7 @@ mkdir -p "$HOME/.claude/skills"
 for skill in session-handoff human-summary i-have-adhd \
              dev-workflow planning-discipline orchestration-discipline worktree-discipline \
              self-review pr-description pr-code-breakdown pr-screenshots annotated-screenshots \
-             api-layer-discipline; do
+             api-layer-discipline e2e-planning; do
   link_file "$DOTFILES_DIR/ai/skills/$skill" "$HOME/.claude/skills/$skill"
 done
 
@@ -48,7 +48,7 @@ mkdir -p "$HOME/.claude/agents"
 for agent in code-reviewer architecture-reviewer design-reviewer security-reviewer \
              type-consolidator verifier debugger codebase-scout spec-analyst \
              contract-architect fe-implementer be-implementer esp-implementer \
-             efabrica-be-dev; do
+             efabrica-be-dev e2e-planner; do
   link_file "$DOTFILES_DIR/ai/agents/$agent.md" "$HOME/.claude/agents/$agent.md"
 done
 
