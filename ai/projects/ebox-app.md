@@ -143,14 +143,26 @@ Anything that needs a value I genuinely cannot derive — Env, URL, User — goe
 Derive the acceptance criteria from the spec: the partner spec (see the team rule on specification documents) or the Jira ticket with its comments. When there is no spec, we define the criteria ourselves and agree on them before implementing. List **all** of them in the MR description, each with its spec citation.
 
 - **Why:** reviewers need to see what the change was checked against and where each requirement comes from, so invented criteria cannot pass for specified ones.
-- **How to apply:** add a `## Akceptačné kritériá` section to the MR description, in Slovak, even though the team template has no such section. One checkbox per criterion, with the source and how it was verified:
+- **How to apply:** add this section to the MR description, in Slovak, even though the team template has no such section:
 
   ```markdown
-  - [x] <kritérium>. Zdroj: <dokument, verzia, kapitola/strana alebo Jira komentár>: „<citovaná veta>“. Overené: <test / príkaz / obrazovka>
-  - [ ] <kritérium>. Zdroj: vlastné kritérium. Neoverené: <prečo>
+  ## Správanie podľa specu
+
+  [<názov specu>](<link>). Ak sa niečo z tohto má správať inak, je to zmena oproti specu.
+
+  | Spec (sekcia) | Citácia | Stav v MR |
+  | --- | --- | --- |
+  | Data saving | "user fills in data, but then clicks the skip button, so data is not saved" | ✅ vypísané polia sa zahodia |
+  | Slide Genres → CTA Button | "clicking the button saves selected genres" | ✅ aj predvybrané |
+
+  Spec nerieši: <otázka> (<ako sa to správa v MR>).
   ```
 
-  Quote the source sentence in its original language. The "do not restate the ticket" limit applies to test cases only, not to this section.
+  - One row per criterion. `Spec (sekcia)` names the section, with `→` for a subsection. `Citácia` is the exact sentence in its original language.
+  - `Stav v MR` is ✅ or ❌ plus a few words on what the app does; for ❌, say why.
+  - Behaviour the spec does not cover goes under `Spec nerieši:`, one line each.
+  - No spec at all: the heading is `## Akceptačné kritériá`, with columns `Kritérium (vlastné)` and `Stav v MR`.
+  - The "do not restate the ticket" limit applies to test cases only, not to this section.
 
 ### Every MR: assign me and squash on merge
 
