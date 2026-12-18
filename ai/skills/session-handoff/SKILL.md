@@ -26,8 +26,11 @@ User says: "session handoff", "wrap up session", "hand off", "handoff summary", 
    - Unresolved questions — things you asked the user that never got a clear answer, or things the user asked that got deflected.
 3. **Do NOT audit the filesystem.** This is synthesis of what happened in THIS session. No `git log`, no broad `Glob` sweeps. If you didn't touch it this session, it doesn't belong here.
 4. **Produce the output in chat.** Do not write a file. Do not update memory. Chat-only.
+5. **Wrap the whole handoff in one fenced code block** so the user can copy it in one click. Open it with four backticks and `markdown` (` ````markdown `) and close it with four backticks, so triple-backtick blocks inside the handoff do not end it early. Nothing goes inside the block except the handoff; nothing of the handoff goes outside it.
 
 ## Output template — use exactly this structure, every time
+
+Send it inside the outer ` ````markdown ` fence from step 5.
 
 ```
 # Session Handoff — <one-line title of what this session was about>
@@ -63,7 +66,7 @@ User says: "session handoff", "wrap up session", "hand off", "handoff summary", 
 
 ## Hard rules
 
-1. **Chat output only.** Never write the handoff to a file. Never update memory from this skill.
+1. **Chat output only, in one copyable code block.** Never write the handoff to a file. Never update memory from this skill. Never send the handoff as rendered markdown outside the ` ````markdown ` fence.
 2. **Never invent state.** If a section has nothing to report, write "none" — do not omit the section. Structure stability is the whole point.
 3. **Absolute paths always.** The next agent may have a different working directory.
 4. **If a plan file drove the session, name it first** in "Key files" so the next agent reads it before anything else.
@@ -73,6 +76,7 @@ User says: "session handoff", "wrap up session", "hand off", "handoff summary", 
 ## Anti-patterns — do not do these
 
 - Summarizing the last 3 turns and calling it a handoff.
+- Splitting the handoff across several code blocks, or fencing it with three backticks so an inner code block breaks it.
 - Listing files by relative path.
 - Skipping the "Running state" section because "nothing is running" — write "none" instead.
 - Writing the summary to `~/.claude/handoffs/` or any file. This is chat-only by design.
