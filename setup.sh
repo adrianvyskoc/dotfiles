@@ -38,8 +38,7 @@ mkdir -p "$HOME/.claude/skills"
 for skill in session-handoff human-summary i-have-adhd \
              dev-workflow planning-discipline orchestration-discipline worktree-discipline \
              self-review pr-description pr-code-breakdown pr-screenshots annotated-screenshots \
-             api-layer-discipline e2e-planning \
-             copywriting copy-editing doc-coauthoring technical-writing diataxis; do
+             api-layer-discipline e2e-planning; do
   link_file "$DOTFILES_DIR/ai/skills/$skill" "$HOME/.claude/skills/$skill"
 done
 
