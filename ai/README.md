@@ -6,7 +6,7 @@ Claude Code assets extracted from past projects and made generic enough to drop 
 
 | Folder / file      | What it is                                                | Where it goes in a project         |
 | ------------------ | --------------------------------------------------------- | ---------------------------------- |
-| `commands/`        | Claude Code slash commands (`/add-task`, `/todos`, …)     | `<project>/.claude/commands/`      |
+| `commands/`        | Claude Code slash commands (`/autopilot`, `/cleanup`, …)     | `<project>/.claude/commands/`      |
 | `skills/`          | Claude Code skills (each is a folder with a `SKILL.md`)   | `<project>/.claude/skills/`        |
 | `rules/`           | CLAUDE.md fragments — copy/paste into a project CLAUDE.md  | merged into `<project>/CLAUDE.md`  |
 | `agents/`          | Subagent definitions                                      | `<project>/.claude/agents/`        |
@@ -62,8 +62,6 @@ Use `~/.ai/projects/…`, **not** `~/.claude/projects/…` — the latter is Cla
 
 ### commands
 
-- **add-task** — creates `tasks/<slug>.md` with a standard planning template
-- **todos** — lists all files in `tasks/` with status + one-line goal
 - **git-state** — audits every repo (siblings + submodules) under a path for branch/dirtiness/open PRs; with `--reset`, stashes + returns each to its default branch
 - **worktree** — spins up / tears down git worktrees at a predictable sibling path (`../<repo>-worktrees/<branch>`); lists them, and removes them only after a dirty/unpushed safety check (automates the worktree-discipline rule)
 - **autopilot** — runs the task without stopping to ask decision questions: decides autonomously, logs every decision, and reports them all at the end; commit/push and destructive-action limits still apply; global: `setup.sh` links it into `~/.claude/commands/`
@@ -147,7 +145,7 @@ aic alpine-js ~/projects/foo     # copy into ~/projects/foo/.claude/skills/alpin
 
 # User scope: symlink into ~/.claude/ so it tracks this repo (--global is an alias).
 aic code-reviewer --user         # symlink ~/.claude/agents/code-reviewer.md -> ~/.ai/agents/...
-aic todos -u                     # symlink ~/.claude/commands/todos.md -> ~/.ai/commands/...
+aic worktree -u                  # symlink ~/.claude/commands/worktree.md -> ~/.ai/commands/...
 
 # Rules append to a CLAUDE.md by default (same dest semantics as other categories):
 aic code-hygiene                 # append to ./CLAUDE.md (created if missing)
